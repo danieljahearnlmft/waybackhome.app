@@ -3665,6 +3665,12 @@ function finishOnboarding(skipped) {
     history.replaceState(null, '', window.location.pathname);
     goto('realWalk');
   }
+  // Deep links from the main site: /#state=activated | shutdown | rupture | repair | good
+  var stateMatch = window.location.hash.match(/^#state=(activated|shutdown|rupture|repair|good)$/);
+  if (stateMatch) {
+    history.replaceState(null, '', window.location.pathname);
+    goto(stateMatch[1]);
+  }
 })();
 </script>
 
